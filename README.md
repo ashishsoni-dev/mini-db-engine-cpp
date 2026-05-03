@@ -27,14 +27,14 @@ Supports SQL-like queries, indexing, sorting, and basic transaction handling.
 
 ---
 
-## ⚙️ Tech Stack
+## Tech Stack
 - C++  
 - STL (vector, unordered_map, stringstream, algorithm)  
 - File handling (fstream)  
 
 ---
 
-## 🚀 How to Run
+## How to Run
 
 1. Compile:
 ```
@@ -48,7 +48,7 @@ g++ db_engine.cpp -o db
 
 ---
 
-## 💻 Example Queries
+## Example Queries
 ```
 CREATE TABLE data
 
@@ -77,7 +77,7 @@ COMMIT
 
 ---
 
-## 🧾 Supported Commands
+## Supported Commands
 - CREATE TABLE <name> → create table  
 - INSERT <table> <id> <name> <age> <city> → insert record  
 - SELECT ... → query data  
@@ -89,7 +89,7 @@ COMMIT
 
 ---
 
-## 🧠 What I Learned
+## What I Learned
 - How database systems process queries internally  
 - Query execution pipeline (parse → filter → sort → output)  
 - Indexing for performance optimization  
@@ -98,7 +98,7 @@ COMMIT
 
 ---
 
-## 🔧 Future Improvements
+## Future Improvements
 - Add schema and data type validation  
 - Persistent indexing  
 - Support OR conditions  
