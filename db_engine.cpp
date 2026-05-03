@@ -708,6 +708,7 @@ int main()
             cout << "Invalid Command!" << endl;
         }
     }
+
     cout << "DB Engine Exited!" << endl;
     return 0;
 }
