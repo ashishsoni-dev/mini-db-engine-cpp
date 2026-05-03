@@ -1,34 +1,55 @@
-Mini Database Engine in C++ (CLI)
-Description
+# Mini Database Engine in C++ (CLI)
 
-A command-line based mini database engine implemented in C++, designed to simulate core database functionalities using file-based storage. The system supports SQL-like operations including data insertion, querying with conditions, sorting, limiting results, and basic transaction management. It also incorporates in-memory indexing for optimized lookups and follows a structured query execution pipeline to process commands efficiently.
+## About
+A command-line based mini database engine built in C++ using file-based storage.  
+Supports SQL-like queries, indexing, sorting, and basic transaction handling.
 
-Key Concepts Implemented
-File-based data storage
-Query parsing and execution
-Indexing for performance optimization
-Transaction handling using buffering
-Structured execution pipeline
-Features
-Command-line interface for database operations
-File-based table storage using .txt files
-SQL-like command support:
-CREATE TABLE
-INSERT
-SELECT
-UPDATE
-DELETE
-Column selection (SELECT name, age FROM ...)
-Conditional filtering using WHERE (supports multiple conditions with AND)
-Sorting with ORDER BY (ascending and descending)
-Result limiting using LIMIT
-In-memory indexing for fast lookup on id
-Basic transaction support:
-BEGIN
-COMMIT
-ROLLBACK
-Clean, formatted tabular output
-Example Queries
+---
+
+## 📂 Project Structure
+- db_engine.cpp → Core database engine  
+- *.txt → Table data files  
+
+---
+
+## Features
+- Supports CREATE, INSERT, SELECT, UPDATE, DELETE  
+- Column selection (`SELECT name, age FROM ...`)  
+- WHERE filtering (supports multiple conditions using AND)  
+- ORDER BY sorting (ASC / DESC)  
+- LIMIT results  
+- In-memory indexing for fast lookup (`id`)  
+- Transaction support:
+  - BEGIN  
+  - COMMIT  
+  - ROLLBACK  
+- Clean tabular CLI output  
+
+---
+
+## ⚙️ Tech Stack
+- C++  
+- STL (vector, unordered_map, stringstream, algorithm)  
+- File handling (fstream)  
+
+---
+
+## 🚀 How to Run
+
+1. Compile:
+```
+g++ db_engine.cpp -o db
+```
+
+2. Run:
+```
+./db
+```
+
+---
+
+## 💻 Example Queries
+```
 CREATE TABLE data
 
 INSERT data 1 Ashish 21 Delhi
@@ -52,67 +73,38 @@ ROLLBACK
 BEGIN
 INSERT data 3 Amit 23 Pune
 COMMIT
-Project Structure
-main.cpp — Core implementation
-Table files (.txt) — Store records for each table
-In-memory index (unordered_map) — Enables fast lookups for WHERE id=...
-How It Works
-Data Storage
+```
 
-Each table is stored as a text file with records in the format:
+---
 
-id,name,age,city
-Query Processing
-Input command is parsed using stringstream
-Query components are extracted (SELECT, WHERE, ORDER BY, LIMIT)
-Records are loaded into memory
-Filtering is applied
-Results are sorted (if required)
-Limit is applied
-Output is formatted and displayed
-Indexing
+## 🧾 Supported Commands
+- CREATE TABLE <name> → create table  
+- INSERT <table> <id> <name> <age> <city> → insert record  
+- SELECT ... → query data  
+- UPDATE <table> <id> <field=value> → update record  
+- DELETE <table> <id> → delete record  
+- BEGIN → start transaction  
+- COMMIT → save changes  
+- ROLLBACK → discard changes  
 
-An in-memory index is maintained using:
+---
 
-unordered_map<string, string>
+## 🧠 What I Learned
+- How database systems process queries internally  
+- Query execution pipeline (parse → filter → sort → output)  
+- Indexing for performance optimization  
+- Transaction handling using buffering  
+- File-based data storage design  
 
-This allows efficient lookup for queries such as:
+---
 
-WHERE id=...
-Transactions
-BEGIN starts a transaction
-Operations are stored in a temporary buffer
-COMMIT writes buffered changes to file
-ROLLBACK discards buffered changes
-Technologies Used
-C++
-Standard Template Library (STL)
-vector
-unordered_map
-stringstream
-algorithm
-File handling using fstream
-Limitations
-No schema or data type enforcement (all values stored as strings)
-Index is not persistent across program restarts
-Query parser is manually implemented and supports limited SQL syntax
-Transactions support only basic operations
-No support for joins or advanced SQL features
-Learning Outcomes
+## 🔧 Future Improvements
+- Add schema and data type validation  
+- Persistent indexing  
+- Support OR conditions  
+- Add GROUP BY and aggregation functions  
 
-This project demonstrates:
+---
 
-Implementation of file-based data storage
-Design of a query parsing and execution system
-Use of STL for efficient data handling
-Concept of indexing and performance optimization
-Basic transaction management
-Understanding of internal database workflows
-How to Run
-Compile
-g++ main.cpp -o main
-Run
-./main
-Author
-
+## Author
 Ashish
